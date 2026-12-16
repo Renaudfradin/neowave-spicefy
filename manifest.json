@@ -1,0 +1,9 @@
+{
+  "name": "NeoWave",
+  "description": "Thème rétro néo-wave : grille, horizon néon, scanlines et trois palettes.",
+  "preview": "preview.svg",
+  "readme": "README.md",
+  "usercss": "user.css",
+  "schemes": "color.ini",
+  "tags": ["dark", "neon", "retro"]
+}

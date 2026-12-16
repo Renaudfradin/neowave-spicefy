@@ -1,0 +1,327 @@
+@font-face {
+  font-family: "NeoWave Display";
+  src: url("fonts/orbitron-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "NeoWave Display";
+  src: url("fonts/orbitron-latin-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root,
+.encore-dark-theme,
+.encore-light-theme {
+  --encore-body-font-stack: "NeoWave Display", sans-serif;
+  --encore-title-font-stack: "NeoWave Display", sans-serif;
+  --encore-variable-font-stack: "NeoWave Display", sans-serif;
+  --neowave-horizon-a: var(--spice-button-active);
+  --neowave-horizon-b: var(--spice-button);
+}
+
+html,
+body,
+body * {
+  font-family: "NeoWave Display", sans-serif !important;
+}
+
+#neowave-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+html,
+body,
+.Root {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+.Root {
+  position: relative;
+  z-index: 1;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.16) 0px,
+    rgba(0, 0, 0, 0.16) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+}
+
+.Root__main-view,
+.Root__nav-bar,
+.Root__now-playing-bar,
+.Root__right-sidebar,
+.Root__top-container,
+.Root__globalNav,
+.Root__cinema-view,
+.main-topBar-container,
+.main-topBar-background,
+.main-home-homeHeader,
+.main-entityHeader-background,
+.main-entityHeader-backgroundColor,
+.main-entityHeader-overlay,
+.main-actionBarBackground-background,
+.main-view-container,
+.main-view-container__scroll-node,
+.main-view-container__scroll-node-child {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+.main-card-card,
+.main-trackList-trackListRow,
+.main-rootlist-rootlistItemLink {
+  background-color: rgba(7, 0, 20, 0.58) !important;
+}
+
+.Root__now-playing-bar {
+  background: rgba(5, 0, 16, 0.42) !important;
+}
+
+.main-trackList-trackListRow:hover,
+.main-trackList-trackListRow:focus-within {
+  background-color: color-mix(in srgb, var(--spice-button) 22%, rgba(7, 0, 20, 0.72)) !important;
+}
+
+.Root__nav-bar {
+  box-shadow: inset -1px 0 0 color-mix(in srgb, var(--spice-button) 45%, transparent);
+}
+
+.main-entityHeader-title,
+.main-entityHeader-titleInner,
+.main-entityHeader-title a,
+.main-trackInfo-name,
+.main-trackInfo-name a,
+.neowave-clock {
+  font-family: "NeoWave Display", sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.main-entityHeader-title,
+.main-entityHeader-titleInner,
+.main-entityHeader-title a,
+.main-trackInfo-name,
+.main-trackInfo-name a {
+  font-weight: 900;
+  background-image: linear-gradient(
+    185deg,
+    #ffffff 0%,
+    #ffe4f6 18%,
+    #ff4d8d 48%,
+    #08fdd8 100%
+  );
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
+  animation:
+    neowave-sheen 6s linear infinite,
+    neowave-glitch 3.4s steps(1, end) infinite;
+}
+
+.main-entityHeader-title,
+.main-entityHeader-titleInner,
+.main-entityHeader-title a {
+  text-transform: uppercase;
+}
+
+.neowave-clock {
+  color: #2de2e6;
+  text-shadow: 0 0 8px #2de2e6;
+  animation: neowave-signal 3.4s steps(1, end) infinite;
+}
+
+@keyframes neowave-sheen {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 220% 50%;
+  }
+}
+
+@keyframes neowave-glitch {
+  0%,
+  78%,
+  100% {
+    text-shadow:
+      -1px 0 0 #2de2e6,
+      1px 0 0 #ff4d9a,
+      2px 2px 0 #7a2468,
+      0 0 12px rgba(255, 43, 214, 0.45);
+    transform: none;
+  }
+  80% {
+    text-shadow:
+      -4px 0 0 #2de2e6,
+      4px 0 0 #ff2bd6,
+      0 0 16px rgba(45, 226, 230, 0.7);
+    transform: translateX(-1px);
+  }
+  84% {
+    text-shadow:
+      3px 0 0 #7af0ff,
+      -3px 1px 0 #ff6b2b,
+      3px 3px 0 #5a1860;
+    transform: translateX(1px);
+  }
+  88% {
+    text-shadow:
+      -2px 0 0 #2de2e6,
+      2px 0 0 #ff4d9a,
+      0 0 18px #ff2bd6;
+    transform: none;
+  }
+}
+
+@keyframes neowave-signal {
+  0%,
+  86%,
+  100% {
+    opacity: 1;
+    text-shadow:
+      -1px 0 0 #2de2e6,
+      1px 0 0 #ff4d9a;
+  }
+  88% {
+    opacity: 0.72;
+    text-shadow:
+      -3px 0 0 #2de2e6,
+      3px 0 0 #ff2bd6;
+  }
+  92% {
+    opacity: 1;
+    text-shadow: 2px 0 0 #7af0ff, -2px 0 0 #ff4d9a;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-entityHeader-title,
+  .main-entityHeader-titleInner,
+  .main-entityHeader-title a,
+  .main-trackInfo-name,
+  .main-trackInfo-name a,
+  .neowave-clock {
+    animation: none;
+  }
+}
+
+.main-card-card {
+  background-color: var(--spice-card);
+  border: 1px solid color-mix(in srgb, var(--spice-button) 50%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--spice-button) 22%, transparent);
+}
+
+.main-nowPlayingBar-container {
+  background: linear-gradient(180deg, transparent, var(--spice-player) 22%);
+  border-top: 1px solid var(--spice-button);
+  box-shadow: 0 -12px 32px color-mix(in srgb, var(--spice-button) 32%, transparent);
+}
+
+.x-progressBar-fillColor {
+  background: linear-gradient(90deg, var(--spice-button-active), var(--spice-button)) !important;
+}
+
+[data-testid="control-button-playpause"] {
+  filter: drop-shadow(0 0 8px var(--spice-button));
+}
+
+.neowave-clock {
+  align-self: center;
+  margin-inline: 8px 4px;
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.neowave-panel {
+  color: var(--spice-text);
+  max-height: 380px;
+  overflow: auto;
+}
+
+.neowave-panel ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.neowave-panel li {
+  margin: 0.4rem 0;
+  line-height: 1.35;
+}
+
+.neowave-panel p {
+  margin: 0;
+}
+
+.neowave-copy {
+  margin-top: 14px;
+  background: transparent;
+  color: var(--spice-button);
+  border: 1px solid var(--spice-button);
+  padding: 6px 14px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  font-family: "NeoWave Display", sans-serif;
+}
+
+.neowave-copy:hover {
+  box-shadow: 0 0 12px color-mix(in srgb, var(--spice-button) 70%, transparent);
+}
+
+/* In-list leaderboard. The ad sits in [data-testid="test-ref-div"];
+   the black bar is that node's parent (hashed class, fixed height). */
+div:has(> [data-testid="test-ref-div"]) {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Premium offer card. The creative is an iframe inside this dialog;
+   the dimmed page is the dialog's parent. */
+[aria-label="In-App Message Modal"],
+div:has(> [aria-label="In-App Message Modal"]) {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+.LDnbV_gb6OFr4pusCOIg,
+.WgoCPNLD6HjSzNJAG9AK,
+.Wvn19ad9q3mV3drX0seI,
+.pP50D9QZVVrpF1XuS298 {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--spice-button) 70%, #000);
+  border-radius: 0;
+}
