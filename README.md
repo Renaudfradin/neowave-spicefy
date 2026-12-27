@@ -1,8 +1,31 @@
 # NeoWave
 
-Thème Spicetify rétro néo-wave : fond bleu nuit, grille, horizon, scanlines et liserés néon. La police [Orbitron](https://fonts.google.com/specimen/Orbitron) (licence OFL, voir `assets/fonts/OFL.txt`) s’applique aux titres et à l’horloge. Le texte courant reste celui de Spotify.
+[Français](#français) · [English](#english)
 
-## Palettes
+Thème Spicetify rétro néo-wave : fond bleu nuit, grille, horizon, scanlines et liserés néon.  
+Retro neo-wave Spicetify theme: night-blue backdrop, grid, horizon, scanlines, and neon edges.
+
+## Captures / Screenshots
+
+### Accueil · Home — SunsetDrive
+
+![Accueil NeoWave, palette SunsetDrive](screenshots/accueil-sunset.png)
+
+### Playlist — SunsetDrive
+
+![Playlist NeoWave, palette SunsetDrive](screenshots/playlist-sunset.png)
+
+### Palettes
+
+![Playlist NeoWave, palette MidnightGrid](screenshots/playlist-midnight.png)
+
+![Playlist NeoWave, palette VHSPink](screenshots/playlist-vhs.png)
+
+## Français
+
+La police [Orbitron](https://fonts.google.com/specimen/Orbitron) (licence OFL, voir `assets/fonts/OFL.txt`) s’applique aux titres et à l’horloge. Le texte courant reste celui de Spotify.
+
+### Palettes
 
 Définies dans `color.ini` :
 
@@ -19,7 +42,7 @@ spicetify config color_scheme MidnightGrid
 spicetify apply
 ```
 
-## Extensions
+### Extensions
 
 | Fichier | Rôle |
 | --- | --- |
@@ -29,21 +52,76 @@ spicetify apply
 | `neowave-history.js` | Titres lancés depuis l’ouverture, avec copie du texte |
 | `neowave-tint.js` | Teinte l’horizon (`--neowave-horizon-a` et `--neowave-horizon-b`) d’après la pochette |
 | `neowave-offers.js` | Ferme la fenêtre d’offre Premium dès qu’elle s’ouvre |
+| `neowave-panel.js` | Réduit la Bibliothèque et ferme la vue En cours de lecture au démarrage |
 
 La file et l’historique affichent et copient. Ils ne relancent pas un titre et ne réordonnent pas la lecture.
 
-## Installation
+### Installation
 
 Le dépôt est lié dans `~/.config/spicetify/Themes/NeoWave`. Les extensions sont liées dans `~/.config/spicetify/Extensions/`. `overwrite_assets` est activé pour copier la police dans Spotify.
 
 ```bash
 spicetify config current_theme NeoWave color_scheme SunsetDrive
-spicetify config extensions neowave-palette.js neowave-queue.js neowave-clock.js neowave-history.js neowave-tint.js neowave-offers.js
+spicetify config extensions neowave-palette.js neowave-queue.js neowave-clock.js neowave-history.js neowave-tint.js neowave-offers.js neowave-panel.js
 spicetify config overwrite_assets 1
 spicetify apply
 ```
 
 Pour revenir au thème précédent :
+
+```bash
+spicetify config current_theme marketplace
+spicetify config extensions ""
+spicetify apply
+```
+
+## English
+
+The [Orbitron](https://fonts.google.com/specimen/Orbitron) typeface (OFL license, see `assets/fonts/OFL.txt`) is used for titles and the clock. Body text stays Spotify’s own.
+
+### Palettes
+
+Defined in `color.ini`:
+
+- **SunsetDrive** — navy, magenta, orange
+- **MidnightGrid** — blue-black, cyan
+- **VHSPink** — purple, pink
+
+The Palette button in the top bar cycles through the three schemes without restarting Spotify. The choice is remembered.
+
+To lock a palette at startup, before the extension replaces it:
+
+```bash
+spicetify config color_scheme MidnightGrid
+spicetify apply
+```
+
+### Extensions
+
+| File | Role |
+| --- | --- |
+| `neowave-palette.js` | Switches the `--spice-*` variables |
+| `neowave-queue.js` | Shows the next tracks already in the queue |
+| `neowave-clock.js` | Clock in the top bar |
+| `neowave-history.js` | Tracks played since launch, with copy-to-clipboard |
+| `neowave-tint.js` | Tints the horizon (`--neowave-horizon-a` and `--neowave-horizon-b`) from the cover art |
+| `neowave-offers.js` | Closes the Premium offer dialog as soon as it opens |
+| `neowave-panel.js` | Collapses the Library and closes the Now Playing view at startup |
+
+The queue and history views display and copy. They do not start a track or reorder playback.
+
+### Installation
+
+The repository is linked at `~/.config/spicetify/Themes/NeoWave`. Extensions are linked in `~/.config/spicetify/Extensions/`. `overwrite_assets` is enabled so the font is copied into Spotify.
+
+```bash
+spicetify config current_theme NeoWave color_scheme SunsetDrive
+spicetify config extensions neowave-palette.js neowave-queue.js neowave-clock.js neowave-history.js neowave-tint.js neowave-offers.js neowave-panel.js
+spicetify config overwrite_assets 1
+spicetify apply
+```
+
+To restore the previous theme:
 
 ```bash
 spicetify config current_theme marketplace

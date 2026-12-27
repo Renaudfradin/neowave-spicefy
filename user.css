@@ -87,6 +87,46 @@ body::before {
   background-image: none !important;
 }
 
+/* Home header wash: hashed class plus inline extracted color over chips and shortcuts. */
+.h1AjDPMDbQn9UTUl6owY,
+div:has(~ .main-home-content)[style*="background-color"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Marketplace readme and sticky header paint spice-main over the stage. */
+.marketplace-header,
+#marketplace-readme {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Profile chip: 48px elevated disc around the 32px avatar. */
+.main-userWidget-box,
+.main-userWidget-box:hover,
+.main-userWidget-box:focus-visible {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Marketplace cart: custom nav link uses the same elevated disc as Home. */
+.Root__globalNav .custom-navlink,
+.Root__globalNav .custom-navlink:hover,
+.Root__globalNav .custom-navlink:focus-visible {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Home button: native global-nav disc, same elevated fill as the cart. */
+.Root__globalNav .main-globalNav-navLink:not(.custom-navlink),
+.Root__globalNav .main-globalNav-navLink:not(.custom-navlink):hover,
+.Root__globalNav .main-globalNav-navLink:not(.custom-navlink):focus-visible {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
 .main-card-card,
 .main-trackList-trackListRow,
 .main-rootlist-rootlistItemLink {
@@ -104,6 +144,105 @@ body::before {
 
 .Root__nav-bar {
   box-shadow: inset -1px 0 0 color-mix(in srgb, var(--spice-button) 45%, transparent);
+  overflow: hidden;
+}
+
+/* Width lives on --left-sidebar-width (inline, registered as a number).
+   Animate discrete collapse/expand; keep drag tracking the pointer. */
+.Root__nav-bar,
+.GUPTkKtY2KIhWSypwHYB,
+.kVPeATbq9WX2e0683tIt,
+.eaQK5Z8sUjCmDnJEf5Kk {
+  transition:
+    --left-sidebar-width 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body:has(.LayoutResizer__resize-bar--resizing) .Root__nav-bar,
+body:has(.LayoutResizer__resize-bar--resizing) .GUPTkKtY2KIhWSypwHYB,
+body:has(.LayoutResizer__resize-bar--resizing) .kVPeATbq9WX2e0683tIt,
+body:has(.LayoutResizer__resize-bar--resizing) .eaQK5Z8sUjCmDnJEf5Kk,
+body:has(.LayoutResizer__resize-bar:active) .Root__nav-bar,
+body:has(.LayoutResizer__resize-bar:active) .GUPTkKtY2KIhWSypwHYB,
+body:has(.LayoutResizer__resize-bar:active) .kVPeATbq9WX2e0683tIt,
+body:has(.LayoutResizer__resize-bar:active) .eaQK5Z8sUjCmDnJEf5Kk {
+  transition: none;
+}
+
+/* Now-playing column: same open/close easing as the library.
+   Closed width matches Spotify's collapsed strip; open width is mirrored
+   from the inline size of the view. */
+.Root__right-sidebar {
+  width: var(--neowave-right-closed, 32px);
+  transition: width 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.Root__right-sidebar:has(.Root__right-sidebar-expanded) {
+  width: var(--neowave-right-width, 280px);
+}
+
+.Root__right-sidebar-peek,
+.Root__right-sidebar-expanded,
+.Root__right-sidebar .main-nowPlayingView-container {
+  overflow: hidden;
+}
+
+body:has(.Root__right-sidebar .LayoutResizer__resize-bar--resizing) .Root__right-sidebar,
+body:has(.Root__right-sidebar .LayoutResizer__resize-bar:active) .Root__right-sidebar {
+  transition: none;
+}
+
+/* Library column: keep the header inside the panel when the width changes.
+   Spotify shifts the title left by 24px; Orbitron is wider than the default
+   face, so that shift clips "Bibliothèque". */
+.main-yourLibraryX-libraryContainer,
+.main-yourLibraryX-header,
+.main-yourLibraryX-headerContent,
+.main-yourLibraryX-collapseButton {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.main-yourLibraryX-header {
+  overflow: hidden;
+}
+
+.main-yourLibraryX-header .main-yourLibraryX-collapseButton button {
+  transform: none !important;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.main-yourLibraryX-header:not(.main-yourLibraryX-headerIsCollapsed)
+  .main-yourLibraryX-collapseButton
+  button
+  > span:first-child {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.main-yourLibraryX-header h1 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.main-yourLibraryX-header:not(.main-yourLibraryX-headerIsCollapsed) h1 {
+  margin-inline-start: 8px;
+}
+
+.main-yourLibraryX-headerIsCollapsed .main-yourLibraryX-collapseButton button {
+  justify-content: center;
+  width: 100%;
+}
+
+.Root__nav-bar:has(.main-yourLibraryX-headerIsCollapsed) .main-yourLibraryX-libraryContainer img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
 }
 
 .main-entityHeader-title,
@@ -224,6 +363,14 @@ body::before {
   .main-trackInfo-name a,
   .neowave-clock {
     animation: none;
+  }
+
+  .Root__nav-bar,
+  .GUPTkKtY2KIhWSypwHYB,
+  .kVPeATbq9WX2e0683tIt,
+  .eaQK5Z8sUjCmDnJEf5Kk,
+  .Root__right-sidebar {
+    transition: none;
   }
 }
 
