@@ -1,9 +1,26 @@
 {
   "name": "NeoWave",
   "description": "Thème rétro néo-wave : grille, horizon néon, scanlines et trois palettes.",
-  "preview": "preview.svg",
+  "preview": "screenshots/accueil-sunset.png",
   "readme": "README.md",
   "usercss": "user.css",
   "schemes": "color.ini",
+  "include": [
+    "https://cdn.jsdelivr.net/gh/Renaudfradin/neowave-spicefy@main/extensions/three.min.js",
+    "https://cdn.jsdelivr.net/gh/Renaudfradin/neowave-spicefy@main/extensions/neowave-stage.js",
+    "https://cdn.jsdelivr.net/gh/Renaudfradin/neowave-spicefy@main/extensions/neowave-palette.js",
+    "https://cdn.jsdelivr.net/gh/Renaudfradin/neowave-spicefy@main/extensions/neowave-queue.js",
+    "https://cdn.jsdelivr.net/gh/Renaudfradin/neowave-spicefy@main/extensions/neowave-clock.js",
+    "https://cdn.jsdelivr.net/gh/Renaudfradin/neowave-spicefy@main/extensions/neowave-history.js",
+    "https://cdn.jsdelivr.net/gh/Renaudfradin/neowave-spicefy@main/extensions/neowave-tint.js",
+    "https://cdn.jsdelivr.net/gh/Renaudfradin/neowave-spicefy@main/extensions/neowave-offers.js",
+    "https://cdn.jsdelivr.net/gh/Renaudfradin/neowave-spicefy@main/extensions/neowave-panel.js"
+  ],
+  "authors": [
+    {
+      "name": "Renaudfradin",
+      "url": "https://github.com/Renaudfradin"
+    }
+  ],
   "tags": ["dark", "neon", "retro"]
 }

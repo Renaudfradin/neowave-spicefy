@@ -46,6 +46,8 @@ spicetify apply
 
 | Fichier | Rôle |
 | --- | --- |
+| `three.min.js` | Bibliothèque three.js utilisée par le fond animé |
+| `neowave-stage.js` | Ciel, soleil, montagnes et grille derrière Spotify |
 | `neowave-palette.js` | Change les variables `--spice-*` |
 | `neowave-queue.js` | Affiche les prochains titres déjà dans la file |
 | `neowave-clock.js` | Heure dans la barre du haut |
@@ -56,13 +58,19 @@ spicetify apply
 
 La file et l’historique affichent et copient. Ils ne relancent pas un titre et ne réordonnent pas la lecture.
 
-### Installation
+### Installation depuis le Marketplace
+
+1. Ouvre Spotify, puis **Marketplace** → **Themes**.
+2. Cherche **NeoWave** (trie par Newest si le thème vient d’être publié).
+3. Installe-le, puis redémarre Spotify pour charger les scripts.
+
+### Installation locale
 
 Le dépôt est lié dans `~/.config/spicetify/Themes/NeoWave`. Les extensions sont liées dans `~/.config/spicetify/Extensions/`. `overwrite_assets` est activé pour copier la police dans Spotify.
 
 ```bash
 spicetify config current_theme NeoWave color_scheme SunsetDrive
-spicetify config extensions neowave-palette.js neowave-queue.js neowave-clock.js neowave-history.js neowave-tint.js neowave-offers.js neowave-panel.js
+spicetify config extensions three.min.js neowave-stage.js neowave-palette.js neowave-queue.js neowave-clock.js neowave-history.js neowave-tint.js neowave-offers.js neowave-panel.js
 spicetify config overwrite_assets 1
 spicetify apply
 ```
@@ -100,6 +108,8 @@ spicetify apply
 
 | File | Role |
 | --- | --- |
+| `three.min.js` | three.js library used by the animated backdrop |
+| `neowave-stage.js` | Sky, sun, mountains, and grid behind Spotify |
 | `neowave-palette.js` | Switches the `--spice-*` variables |
 | `neowave-queue.js` | Shows the next tracks already in the queue |
 | `neowave-clock.js` | Clock in the top bar |
@@ -110,13 +120,19 @@ spicetify apply
 
 The queue and history views display and copy. They do not start a track or reorder playback.
 
-### Installation
+### Install from Marketplace
+
+1. Open Spotify, then **Marketplace** → **Themes**.
+2. Search for **NeoWave** (sort by Newest if the theme was just published).
+3. Install it, then restart Spotify so the scripts load.
+
+### Local install
 
 The repository is linked at `~/.config/spicetify/Themes/NeoWave`. Extensions are linked in `~/.config/spicetify/Extensions/`. `overwrite_assets` is enabled so the font is copied into Spotify.
 
 ```bash
 spicetify config current_theme NeoWave color_scheme SunsetDrive
-spicetify config extensions neowave-palette.js neowave-queue.js neowave-clock.js neowave-history.js neowave-tint.js neowave-offers.js neowave-panel.js
+spicetify config extensions three.min.js neowave-stage.js neowave-palette.js neowave-queue.js neowave-clock.js neowave-history.js neowave-tint.js neowave-offers.js neowave-panel.js
 spicetify config overwrite_assets 1
 spicetify apply
 ```
