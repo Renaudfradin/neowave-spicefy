@@ -38,6 +38,7 @@
     const wait = setInterval(() => {
       if (mount()) clearInterval(wait);
     }, 300);
+    setTimeout(() => clearInterval(wait), 15000);
   }
 
   Spicetify.Player.addEventListener("appchange", mount);

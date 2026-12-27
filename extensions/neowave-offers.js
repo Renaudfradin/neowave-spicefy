@@ -37,8 +37,21 @@
   }
 
   sweep(document.querySelectorAll(`[aria-label="${LABEL}"]`));
+
+  const pending = [];
+  let flushTimer = 0;
+
+  function flush() {
+    flushTimer = 0;
+    const nodes = pending.splice(0, pending.length);
+    sweep(nodes);
+  }
+
   const observer = new MutationObserver((records) => {
-    for (const record of records) sweep(record.addedNodes);
+    for (const record of records) {
+      for (const node of record.addedNodes) pending.push(node);
+    }
+    if (!flushTimer) flushTimer = setTimeout(flush, 50);
   });
-  observer.observe(document.documentElement, { childList: true, subtree: true });
+  observer.observe(document.body || document.documentElement, { childList: true, subtree: true });
 })();

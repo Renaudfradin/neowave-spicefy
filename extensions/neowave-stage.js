@@ -176,7 +176,13 @@
   starGeometry.setAttribute("position", new THREE.Float32BufferAttribute(starPositions, 3));
   const stars = new THREE.Points(
     starGeometry,
-    new THREE.PointsMaterial({ color: 0xfff6ff, size: 0.045, sizeAttenuation: true })
+    new THREE.PointsMaterial({
+      color: 0xfff6ff,
+      size: 0.045,
+      sizeAttenuation: true,
+      transparent: true,
+      opacity: 0.55,
+    })
   );
   scene.add(stars);
 
@@ -269,7 +275,9 @@
   floor.position.set(0, 0, -18);
   scene.add(floor);
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const FRAME_MS = 50;
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reduceMotion = motionQuery.matches;
 
   function viewSize(distance) {
     const height = 2 * Math.tan((camera.fov * Math.PI) / 360) * distance;
@@ -303,16 +311,78 @@
     horizon.scale.set(ridgeView.width * 1.2, ridgeView.height * 0.07, 1);
   }
 
-  layout();
-  window.addEventListener("resize", layout);
+  let rafId = 0;
+  let timerId = 0;
+  let lastDraw = 0;
+  let needsDraw = true;
+  const startedAt = performance.now();
 
-  let tick = 0;
-  (function frame() {
-    tick += 1;
-    if (!reduceMotion) floor.material.uniforms.offset.value = tick * (1.0 / 108.0);
-    stars.material.opacity = 0.55 + Math.sin(tick * 0.02) * 0.25;
-    stars.material.transparent = true;
+  function draw(now) {
+    if (!reduceMotion) {
+      const tick = ((now - startedAt) / 1000) * 60;
+      floor.material.uniforms.offset.value = tick * (1.0 / 108.0);
+      stars.material.opacity = 0.55 + Math.sin(tick * 0.02) * 0.25;
+    }
     renderer.render(scene, camera);
-    requestAnimationFrame(frame);
-  })();
+    lastDraw = now;
+    needsDraw = false;
+  }
+
+  function stopLoop() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    if (timerId) {
+      clearTimeout(timerId);
+      timerId = 0;
+    }
+  }
+
+  function loop(now) {
+    rafId = 0;
+    if (document.hidden) return;
+    if (reduceMotion) {
+      if (needsDraw) draw(now);
+      return;
+    }
+    if (needsDraw || now - lastDraw >= FRAME_MS) draw(now);
+    schedule();
+  }
+
+  function schedule() {
+    if (document.hidden || rafId || timerId) return;
+    if (reduceMotion) {
+      if (needsDraw) rafId = requestAnimationFrame(loop);
+      return;
+    }
+    const wait = Math.max(0, FRAME_MS - (performance.now() - lastDraw));
+    timerId = setTimeout(() => {
+      timerId = 0;
+      if (!document.hidden) rafId = requestAnimationFrame(loop);
+    }, wait);
+  }
+
+  function requestDraw() {
+    needsDraw = true;
+    schedule();
+  }
+
+  layout();
+  window.addEventListener("resize", () => {
+    layout();
+    requestDraw();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopLoop();
+      return;
+    }
+    requestDraw();
+  });
+  motionQuery.addEventListener("change", (event) => {
+    reduceMotion = event.matches;
+    requestDraw();
+  });
+  requestDraw();
 })();

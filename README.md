@@ -47,12 +47,11 @@ spicetify apply
 | Fichier | Rôle |
 | --- | --- |
 | `three.min.js` | Bibliothèque three.js utilisée par le fond animé |
-| `neowave-stage.js` | Ciel, soleil, montagnes et grille derrière Spotify |
+| `neowave-stage.js` | Ciel, soleil, montagnes et grille derrière Spotify. Le décor est redessiné à environ 20 images par seconde, et plus du tout si la fenêtre est masquée |
 | `neowave-palette.js` | Change les variables `--spice-*` |
 | `neowave-queue.js` | Affiche les prochains titres déjà dans la file |
 | `neowave-clock.js` | Heure dans la barre du haut |
 | `neowave-history.js` | Titres lancés depuis l’ouverture, avec copie du texte |
-| `neowave-tint.js` | Teinte l’horizon (`--neowave-horizon-a` et `--neowave-horizon-b`) d’après la pochette |
 | `neowave-offers.js` | Ferme la fenêtre d’offre Premium dès qu’elle s’ouvre |
 | `neowave-panel.js` | Réduit la Bibliothèque et ferme la vue En cours de lecture au démarrage |
 
@@ -70,7 +69,7 @@ Le dépôt est lié dans `~/.config/spicetify/Themes/NeoWave`. Les extensions so
 
 ```bash
 spicetify config current_theme NeoWave color_scheme SunsetDrive
-spicetify config extensions three.min.js neowave-stage.js neowave-palette.js neowave-queue.js neowave-clock.js neowave-history.js neowave-tint.js neowave-offers.js neowave-panel.js
+spicetify config extensions three.min.js neowave-stage.js neowave-palette.js neowave-queue.js neowave-clock.js neowave-history.js neowave-offers.js neowave-panel.js
 spicetify config overwrite_assets 1
 spicetify apply
 ```
@@ -109,12 +108,11 @@ spicetify apply
 | File | Role |
 | --- | --- |
 | `three.min.js` | three.js library used by the animated backdrop |
-| `neowave-stage.js` | Sky, sun, mountains, and grid behind Spotify |
+| `neowave-stage.js` | Sky, sun, mountains, and grid behind Spotify. The scene redraws at about 20 frames per second, and not at all while the window is hidden |
 | `neowave-palette.js` | Switches the `--spice-*` variables |
 | `neowave-queue.js` | Shows the next tracks already in the queue |
 | `neowave-clock.js` | Clock in the top bar |
 | `neowave-history.js` | Tracks played since launch, with copy-to-clipboard |
-| `neowave-tint.js` | Tints the horizon (`--neowave-horizon-a` and `--neowave-horizon-b`) from the cover art |
 | `neowave-offers.js` | Closes the Premium offer dialog as soon as it opens |
 | `neowave-panel.js` | Collapses the Library and closes the Now Playing view at startup |
 
@@ -132,7 +130,7 @@ The repository is linked at `~/.config/spicetify/Themes/NeoWave`. Extensions are
 
 ```bash
 spicetify config current_theme NeoWave color_scheme SunsetDrive
-spicetify config extensions three.min.js neowave-stage.js neowave-palette.js neowave-queue.js neowave-clock.js neowave-history.js neowave-tint.js neowave-offers.js neowave-panel.js
+spicetify config extensions three.min.js neowave-stage.js neowave-palette.js neowave-queue.js neowave-clock.js neowave-history.js neowave-offers.js neowave-panel.js
 spicetify config overwrite_assets 1
 spicetify apply
 ```

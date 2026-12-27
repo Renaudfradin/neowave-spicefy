@@ -20,14 +20,14 @@
   --encore-body-font-stack: "NeoWave Display", sans-serif;
   --encore-title-font-stack: "NeoWave Display", sans-serif;
   --encore-variable-font-stack: "NeoWave Display", sans-serif;
-  --neowave-horizon-a: var(--spice-button-active);
-  --neowave-horizon-b: var(--spice-button);
 }
 
 html,
 body,
-body * {
-  font-family: "NeoWave Display", sans-serif !important;
+.Root {
+  font-family: "NeoWave Display", sans-serif;
+  background: transparent !important;
+  background-image: none !important;
 }
 
 #neowave-stage {
@@ -37,13 +37,7 @@ body * {
   height: 100vh;
   z-index: 0;
   pointer-events: none;
-}
-
-html,
-body,
-.Root {
-  background: transparent !important;
-  background-image: none !important;
+  contain: strict;
 }
 
 .Root {
@@ -405,6 +399,7 @@ body:has(.Root__right-sidebar .LayoutResizer__resize-bar:active) .Root__right-si
   color: var(--spice-text);
   max-height: 380px;
   overflow: auto;
+  font-family: "NeoWave Display", sans-serif;
 }
 
 .neowave-panel ol {

@@ -14,6 +14,7 @@
   let watching = false;
   let closedWidthLocked = false;
   let closedMeasureTimer = 0;
+  let syncTimer = 0;
 
   function panel() {
     return document.querySelector(".Root__right-sidebar");
@@ -108,7 +109,13 @@
     if (!host) return false;
     if (watching) return true;
     watching = true;
-    const observer = new MutationObserver(syncWidth);
+    const observer = new MutationObserver(() => {
+      if (syncTimer) return;
+      syncTimer = setTimeout(() => {
+        syncTimer = 0;
+        syncWidth();
+      }, 80);
+    });
     observer.observe(host, {
       attributes: true,
       subtree: true,
